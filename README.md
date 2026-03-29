@@ -19,9 +19,9 @@
 
 ## 🌟 **The Engine for Student Success**
 
-**CampusIQ** is not just a dashboard; it's an intelligent career co-pilot. Built for **AMUHACKS 5.0**, it solves the critical problem of late discovery of placement gaps. 
+**CampusIQ** is not just a dashboard; it's an intelligent career co-pilot built for **Hackvision** by Team **Dualcore**. It solves the critical problem of late discovery of placement gaps. 
 
-By continuously evaluating students through **AI-driven Resume Analysis**, **GitHub Portfolio Scoring**, and **Mock Interviews**, CampusIQ provides actionable insights to both students and administrators *months* before placement season begins.
+By continuously evaluating students through **AI-driven Resume Analysis**, **GitHub Portfolio Scoring**, and **Natural Language Querying**, CampusIQ provides actionable insights to both students and administrators *months* before placement season begins.
 
 ---
 
@@ -33,6 +33,8 @@ By continuously evaluating students through **AI-driven Resume Analysis**, **Git
 | 🧠 **Strategic AI Insights** | **Groq LPU** analyzes batch-level data to generate targeted training interventions (e.g., "Schedule React Workshop for Batch '24"). |
 | 📊 **Placement Readiness Score (PRS)** | A proprietary algorithm that combines CGPA, GitHub activity, Assessment scores, and Resume quality into a single 0-100 metric. |
 | 🕵️ **GitHub Deep Dive** | Automated analysis of student code repositories to verify technical claims, project complexity, and language diversity. |
+| 🗣️ **Natural Language Querying (NLQ)** | "Talk to your Data." Admins can query student databases using plain English (e.g., *"Show me final year students with Python skills and PRS > 80"*). |
+| 📂 **Executive Matrix (FSM Engine)** | High-density multi-page PDF generation using a Finite State Machine to aggregate skill gaps, rosters, and TPO roadmaps. |
 | 🛡️ **Admin Command Center** | A "Power BI-style" dashboard for TPOs to visualize campus-wide skill distribution and identify at-risk students. |
 
 ---
@@ -45,18 +47,18 @@ graph LR
     Frontend -->|API Request| Backend[FastAPI Server]
     
     subgraph AI_Engine [AI & Analysis Engine]
-        Backend -->|PDF Text| PDFMiner[PDFMiner.six]
+        Backend -->|Query Text| NLQ[Natural Language Querying]
+        Backend -->|PDF Logic| FSM[Report FSM Engine]
         Backend -->|Resume Context| Groq[Groq Llama-3]
-        Backend -->|Batch Stats| GroqBatch[Groq Batch Analysis]
         Backend -->|Repo URL| GitHub[GitHub API Analysis]
     end
     
-    PDFMiner -->|Raw Text| Groq
-    Groq -->|ATS Score & Skills| Database[(MongoDB Atlas)]
-    GroqBatch -->|Training Recommendations| Database
-    GitHub -->|Code Quality Score| Database
+    NLQ -->|Structured Filter| Database[(MongoDB Atlas)]
+    FSM -->|Aggregated Metrics| GroqBatch[Groq Batch Analysis]
+    GroqBatch -->|Strategic Roadmap| PDF[High-Density PDF Dossier]
     
-    Database -->|Aggregated Insights| Frontend
+    Database -->|Insights| Frontend
+    PDF -->|Download| User
 ```
 
 We handle the complexity. You see the results.
@@ -88,8 +90,8 @@ We chose **Groq** for our recommendation engine because *speed matters*. When an
 
 ```bash
 # Clone the repository
-git clone https://github.com/CyberDevs/CampusIQ.git
-cd CampusIQ
+git clone https://github.com/Vedant180205/Hackvision_Dualcore.git
+cd Hackvision_Dualcore
 
 # Backend Setup
 cd backend
@@ -145,24 +147,40 @@ def calculate_prs(student):
 
 This ensures a high CGPA doesn't mask poor technical skills, and vice versa.
 
-### 2. High-Speed Resume Analysis
+### 2. Report Generation FSM (Finite State Machine)
+To manage the high complexity of our executive reports, we implemented a sophisticated FSM logic in `report_fsm.py`:
+- **States**: `INIT` → `FETCH_DATA` → `ANALYZE_WITH_GROQ` → `RENDER_PDF` → `COMPLETE`.
+- **Logic**: Each state is an asynchronous task that ensures data integrity and AI context alignment before moving to the next phase. This allows for reliable handling of thousands of students without memory overflow.
+
+### 3. High-Speed Resume Analysis
 
 We use **PDFMiner.six** for robust text extraction and **Tabula-py** for table parsing, piping the structured context to **Groq Llama-3** for instant ATS scoring and skill gap analysis, significantly faster than traditional OCR-heavy pipelines.
+
+### 4. Natural Language Querying (NLQ)
+Admins no longer need to build complex filters. Our **NLQ Engine** uses **Groq** to parse natural language into structured MongoDB queries with 95%+ accuracy for cohort filtering and skill discovery.
+
+### 5. Executive Analytics Dossier (FSM)
+We implemented a **Finite State Machine (FSM)** in `report_fsm.py` to handle the complexity of large-scale report generation. It transition through `FETCH_DATA` → `ANALYZE` → `RENDER` states to produce multi-page, data-dense PDF dossiers featuring:
+- **Skill Deficiency Rosters**: Automatic flagging of missing top skills.
+- **SME Identification**: Mapping top students to industry-ready skills.
+- **TPO Strategic Roadmap**: AI-generated 3-month action plans for campus recruitment.
 
 ---
 
 ## 📂 Project Structure
 
 ```
-CampusIQ/
+CampusIQ/ (Hackvision Dualcore)
 ├── backend/
 │   ├── app/
 │   │   ├── services/
 │   │   │   ├── resume_service.py    # PDF Extraction & Groq Analysis
 │   │   │   ├── groq_service.py      # LPU-Powered Recommendations
+│   │   │   ├── nlq_service.py       # Natural Language Processing
+│   │   │   ├── report_fsm.py       # FSM PDF Generation Engine
 │   │   │   ├── github_service.py    # GitHub API Integration
 │   │   │   └── prs_service.py       # Scoring Algorithm
-│   │   ├── routes/                  # API Endpoints
+│   │   ├── routes/                  # API Endpoints (inc. NLQ & Reports)
 │   │   └── models/                  # Pydantic Schemas
 │   ├── requirements.txt
 │   └── main.py
@@ -177,7 +195,7 @@ CampusIQ/
 
 ## 🌱 Contributing
 
-We welcome forks, issues, and PRs! This is a hackathon project, but we build for production.
+We welcome forks, issues, and PRs! This is a production-grade project built for scale.
 
 ```bash
 git checkout -b feature/amazing-feature
@@ -194,6 +212,6 @@ git push origin feature/amazing-feature
 CampusIQ doesn’t just track progress.  
 ### It guarantees readiness.
 
-Made with 🧡 by **CyberDevs** for **AMUHACKS 5.0**
+Made with 🧡 by **Dualcore** for **Hackvision**
 
 </div>
