@@ -2,7 +2,7 @@
 
 # 🚀 **CampusIQ**
 ### *The Future of Placement Readiness Intelligence*
-<img width="904" height="320" alt="image" src="https://github.com/user-attachments/assets/068ba9e8-1efa-41a6-95e9-9fb74fe44dea" />
+<img width="904" height="320" alt="image" src="https://github.com/Vedant180205/Hackvision_Dualcore/blob/main/banner.png" />
 
 
 > **AI-Powered Career Acceleration • Real-Time Skill Gap Analysis • Automated Resume Optimization**
